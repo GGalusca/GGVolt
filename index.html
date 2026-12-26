@@ -318,6 +318,24 @@
   <script>
     // Realistic sample repository data
     const FILES = [
+            {
+        id: 'ORD-100',
+        category: 'pinouts',
+        categoryLabel: 'ECU Pinout',
+        title: 'Bosch EDC15P Full Pinout',
+        description: 'Full pinout diagram for Bosch EDC15P ECU (1.9 TDI). Available across 3 external mirrors.',
+        format: 'Link',
+        size: '3 Mirrors',
+        price: 0,
+        archiveName: 'edc15p_pinout.jpeg',
+        password: 'No password (public link)',
+        included: 'External file mirrors (Yandex, Google Drive, MEGA)',
+        mirrors: [
+          { label: 'Download - Yandex Disk', url: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q', primary: true },
+          { label: 'Download — Google Drive', url: 'https://drive.google.com/file/d/1o2R4ofNPN-LCJl6lzm7jq0d0td7OM0Qx/view?usp=sharing', primary: false },
+          { label: 'Download — MEGA', url: 'https://mega.nz/file/i5BFTS4Y#Lh1Fmx879m2rHCqtsIIWg2geQvhH7hboCiuZghStEJI', primary: false }
+        ]
+      },
       {
         id: 'ORD-101',
         category: 'pinouts',
@@ -332,19 +350,6 @@
         included: 'High-res PDF diagram + BDM pad photo'
       },
       {
-        id: 'ORD-102',
-        category: 'pinouts',
-        categoryLabel: 'ECU Pinout',
-        title: 'VW 1.9 TDI Passat B5 Swap Pinout',
-        description: 'Connector T121 & body harness translation chart for swapping AFN/AVF 1.9 TDI engines into older VAG chassis.',
-        format: '.7z',
-        size: '3.1 MB',
-        price: 0,
-        archiveName: 'ref_pack_02.7z',
-        password: 'tdi_swap_b5',
-        included: 'Color-coded PDF table + Excel pin list'
-      },
-      {
         id: 'ORD-103',
         category: 'wiring',
         categoryLabel: 'Wiring Diagram',
@@ -356,19 +361,6 @@
         archiveName: 'wire_sch_04.7z',
         password: 'fan_relay_40a',
         included: 'Printable schematic + wire gauge chart'
-      },
-      {
-        id: 'ORD-104',
-        category: 'wiring',
-        categoryLabel: 'Wiring Diagram',
-        title: 'Universal Exhaust Valve Flap Wiring',
-        description: 'Plug-and-play controller schematic for 12V pneumatic & electronic exhaust bypass valves with RPM/switch trigger.',
-        format: '.7z',
-        size: '2.5 MB',
-        price: 12,
-        archiveName: 'wire_pack_09.7z',
-        password: '',
-        included: 'Full wiring diagram + PCB layout + BOM list'
       },
       {
         id: 'ORD-105',
@@ -397,19 +389,6 @@
         included: 'D-Flash / EEE recovery .bin + repair guide'
       },
       {
-        id: 'ORD-107',
-        category: 'software',
-        categoryLabel: 'Software',
-        title: 'Bench Checksum Utility',
-        description: 'Lightweight offline Windows utility for quick CRC/checksum verification on Bosch EDC15, EDC16, and ME7 flash dumps.',
-        format: '.7z',
-        size: '14.6 MB',
-        price: 0,
-        archiveName: 'util_pack_07.7z',
-        password: 'chk_util_2026',
-        included: 'Portable .exe + checksum DLL pack'
-      },
-      {
         id: 'ORD-108',
         category: 'software',
         categoryLabel: 'Software',
@@ -421,24 +400,6 @@
         archiveName: 'util_pack_12.7z',
         password: '',
         included: 'Portable apps + Windows drivers + pin adapter guide'
-      },
-      {
-        id: 'ORD-100',
-        category: 'pinouts',
-        categoryLabel: 'ECU Pinout',
-        title: 'Bosch EDC15P Full Pinout',
-        description: 'Full pinout diagram for Bosch EDC15P ECU (1.9 TDI). Available across 3 external mirrors.',
-        format: 'Link',
-        size: '3 Mirrors',
-        price: 0,
-        archiveName: 'edc15p_pinout.jpeg',
-        password: 'No password (public link)',
-        included: 'External file mirrors (Yandex, Google Drive, MEGA)',
-        mirrors: [
-          { label: 'Download - Yandex Disk', url: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q', primary: true },
-          { label: 'Download — Google Drive', url: 'https://drive.google.com/file/d/1o2R4ofNPN-LCJl6lzm7jq0d0td7OM0Qx/view?usp=sharing', primary: false },
-          { label: 'Download — MEGA', url: 'https://mega.nz/file/i5BFTS4Y#Lh1Fmx879m2rHCqtsIIWg2geQvhH7hboCiuZghStEJI', primary: false }
-        ]
       }
     ];
 
