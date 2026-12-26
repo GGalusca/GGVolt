@@ -185,7 +185,7 @@
       <div class="flex items-start justify-between p-5 border-b border-zinc-800">
         <div>
           <span class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Free Friend Access
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Free Access
           </span>
           <h2 id="dl-title" class="text-lg font-bold text-white leading-snug">File Title</h2>
         </div>
@@ -197,7 +197,7 @@
       <div class="p-5 space-y-4">
         <!-- Archive Filename -->
         <div class="p-3.5 rounded-xl bg-surface-950 border border-zinc-800">
-          <div class="text-[11px] font-mono text-zinc-500 uppercase mb-1">Generic Archive Filename</div>
+          <div class="text-[11px] font-mono text-zinc-500 uppercase mb-1">Archive Filename</div>
           <div class="flex items-center justify-between gap-2">
             <code id="dl-archive" class="text-sm font-mono text-cyan-300 truncate">ref_pack_01.7z</code>
             <span id="dl-size" class="text-xs font-mono text-zinc-400 shrink-0">4.2 MB</span>
@@ -206,7 +206,7 @@
 
         <!-- Archive Password with Copy Button -->
         <div class="p-3.5 rounded-xl bg-surface-950 border border-zinc-800">
-          <div class="text-[11px] font-mono text-zinc-500 uppercase mb-1">Archive Password (7-Zip)</div>
+          <div class="text-[11px] font-mono text-zinc-500 uppercase mb-1">Archive Password</div>
           <div class="flex items-center justify-between gap-2">
             <code id="dl-password" class="text-sm font-mono text-emerald-400 font-semibold tracking-wide">pinout_hub_free</code>
             <button onclick="copyField('dl-password', this)" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition shrink-0">
@@ -435,9 +435,9 @@
         password: 'No password (public link)',
         included: 'External file mirrors (Yandex, Google Drive, MEGA)',
         mirrors: [
-          { label: 'Download (Yandex Disk)', url: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q', primary: true },
-          { label: 'Backup 1 — Google Drive', url: 'https://drive.google.com/file/d/1o2R4ofNPN-LCJl6lzm7jq0d0td7OM0Qx/view?usp=sharing', primary: false },
-          { label: 'Backup 2 — MEGA', url: 'https://mega.nz/file/i5BFTS4Y#Lh1Fmx879m2rHCqtsIIWg2geQvhH7hboCiuZghStEJI', primary: false }
+          { label: 'Download - Yandex Disk', url: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q', primary: true },
+          { label: 'Download — Google Drive', url: 'https://drive.google.com/file/d/1o2R4ofNPN-LCJl6lzm7jq0d0td7OM0Qx/view?usp=sharing', primary: false },
+          { label: 'Download — MEGA', url: 'https://mega.nz/file/i5BFTS4Y#Lh1Fmx879m2rHCqtsIIWg2geQvhH7hboCiuZghStEJI', primary: false }
         ]
       }
     ];
