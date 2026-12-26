@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PinoutHub — ECU & Wiring File Vault</title>
+  <title>GGVolts — ECU & Wiring File Vault</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Load Inter & JetBrains Mono fonts -->
@@ -65,7 +65,7 @@
           </div>
           <div>
             <div class="text-base font-bold tracking-tight text-white flex items-center gap-2">
-              PinoutHub
+              GGVolts
               <span class="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-zinc-800 text-cyan-400 border border-zinc-700/80">v2.4</span>
             </div>
             <p class="text-[11px] text-zinc-400 leading-none">ECU &amp; Wiring File Vault</p>
@@ -422,6 +422,19 @@
         archiveName: 'util_pack_12.7z',
         password: '',
         included: 'Portable apps + Windows drivers + pin adapter guide'
+      },
+      {
+        id: 'ORD-100',
+        category: 'pinouts',
+        categoryLabel: 'ECU Pinout',
+        title: 'Bosch EDC15P Full Pinout',
+        description: 'Full pinout diagram for Bosch EDC15P ECU (1.9 TDI). Hosted externally on Yandex Disk.',
+        format: 'Link',
+        size: 'Yandex Disk',
+        price: 0,
+        archiveName: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q',
+        password: 'No password (public link)',
+        included: 'External Yandex Disk file link'
       }
     ];
 
@@ -587,9 +600,12 @@
     }
 
     // Open Free Download Modal
+let currentDownloadUrl = '';
+
     function openDownloadModal(fileId) {
       const file = FILES.find(f => f.id === fileId);
       if (!file) return;
+      currentDownloadUrl = file.archiveName;
       document.getElementById('dl-title').textContent = file.title;
       document.getElementById('dl-archive').textContent = file.archiveName;
       document.getElementById('dl-size').textContent = file.size;
@@ -598,9 +614,11 @@
     }
 
     // Simulated direct download feedback
-    function triggerSimulatedDownload() {
-      const archive = document.getElementById('dl-archive').textContent;
-      showToast(`Demo: starting download for ${archive}`);
+     function triggerSimulatedDownload() {
+      if (currentDownloadUrl && currentDownloadUrl.startsWith('http')) {
+        window.open(currentDownloadUrl, '_blank', 'noopener,noreferrer');
+      }
+      showToast('Opening Yandex Disk link...');
     }
 
     // Open Paid Purchase Modal
