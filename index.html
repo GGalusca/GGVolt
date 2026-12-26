@@ -135,7 +135,7 @@
             </button>
           </div>
           <div id="result-count" class="text-xs font-mono text-zinc-500">
-            Showing 8 of 8 files
+            Showing 9 of 9 files
           </div>
         </div>
       </div>
@@ -216,15 +216,14 @@
           </div>
         </div>
 
-        <p class="text-xs text-zinc-400 leading-relaxed">
+        <p id="dl-note" class="text-xs text-zinc-400 leading-relaxed">
           Extract with <span class="text-zinc-200 font-medium">7-Zip</span> or <span class="text-zinc-200 font-medium">WinRAR</span> using the password above. Filenames are anonymized to prevent automated link scanners from flagging the archive.
         </p>
 
-        <!-- Simulated Download Button -->
-        <button id="dl-start-btn" onclick="triggerSimulatedDownload()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-surface-950 font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/15">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Download Direct Archive</span>
-        </button>
+        <!-- Dynamic Primary + Backup Download Mirrors -->
+        <div id="dl-mirrors" class="space-y-2">
+          <!-- Populated dynamically via JS -->
+        </div>
       </div>
     </div>
   </div>
@@ -428,13 +427,18 @@
         category: 'pinouts',
         categoryLabel: 'ECU Pinout',
         title: 'Bosch EDC15P Full Pinout',
-        description: 'Full pinout diagram for Bosch EDC15P ECU (1.9 TDI). Hosted externally on Yandex Disk.',
+        description: 'Full pinout diagram for Bosch EDC15P ECU (1.9 TDI). Available across 3 external mirrors.',
         format: 'Link',
-        size: 'Yandex Disk',
+        size: '3 Mirrors',
         price: 0,
-        archiveName: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q',
+        archiveName: 'edc15p_pinout.jpeg',
         password: 'No password (public link)',
-        included: 'External Yandex Disk file link'
+        included: 'External file mirrors (Yandex, Google Drive, MEGA)',
+        mirrors: [
+          { label: 'Download (Yandex Disk)', url: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q', primary: true },
+          { label: 'Backup 1 — Google Drive', url: 'https://drive.google.com/file/d/1o2R4ofNPN-LCJl6lzm7jq0d0td7OM0Qx/view?usp=sharing', primary: false },
+          { label: 'Backup 2 — MEGA', url: 'https://mega.nz/file/i5BFTS4Y#Lh1Fmx879m2rHCqtsIIWg2geQvhH7hboCiuZghStEJI', primary: false }
+        ]
       }
     ];
 
@@ -599,26 +603,41 @@
       openModal('disclaimer-modal');
     }
 
-    // Open Free Download Modal
-let currentDownloadUrl = '';
-
+    // Open Free Download Modal (supports multiple backup mirrors)
     function openDownloadModal(fileId) {
       const file = FILES.find(f => f.id === fileId);
       if (!file) return;
-      currentDownloadUrl = file.archiveName;
+
       document.getElementById('dl-title').textContent = file.title;
       document.getElementById('dl-archive').textContent = file.archiveName;
       document.getElementById('dl-size').textContent = file.size;
       document.getElementById('dl-password').textContent = file.password;
-      openModal('download-modal');
-    }
 
-    // Simulated direct download feedback
-     function triggerSimulatedDownload() {
-      if (currentDownloadUrl && currentDownloadUrl.startsWith('http')) {
-        window.open(currentDownloadUrl, '_blank', 'noopener,noreferrer');
+      const noteEl = document.getElementById('dl-note');
+      const isPublicLink = !file.password || file.password.toLowerCase().includes('no password');
+      noteEl.textContent = isPublicLink
+        ? 'Direct external links—no archive password required. If the primary link goes down, use a backup mirror below.'
+        : 'Extract with 7-Zip or WinRAR using the password above. Filenames are anonymized to prevent automated link scanners from flagging the archive.';
+
+      const mirrorsEl = document.getElementById('dl-mirrors');
+      const dlIcon = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
+      if (Array.isArray(file.mirrors) && file.mirrors.length > 0) {
+        mirrorsEl.innerHTML = file.mirrors.map(m => {
+          const cls = m.primary
+            ? 'w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-surface-950 font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/15'
+            : 'w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-semibold text-xs flex items-center justify-center gap-2 transition';
+          return `<a href="${m.url}" target="_blank" rel="noopener noreferrer" class="${cls}">${dlIcon}<span>${m.label}</span></a>`;
+        }).join('');
+      } else {
+        mirrorsEl.innerHTML = `
+          <button onclick="showToast('Demo link — add a mirrors array to this file in FILES.')" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-surface-950 font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/15">
+            ${dlIcon}
+            <span>Download Direct Archive</span>
+          </button>`;
       }
-      showToast('Opening Yandex Disk link...');
+
+      openModal('download-modal');
     }
 
     // Open Paid Purchase Modal
