@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ggalusca.github.io/GGVolt/sitemap.xml
