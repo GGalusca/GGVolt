@@ -432,7 +432,8 @@
         format: 'Link',
         size: 'Yandex Disk',
         price: 0,
-        archiveName: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q',
+        archiveName: 'edc15p_pinout.jpeg',
+        downloadUrl: 'https://disk.yandex.com/i/d1cTdoW6HAaU8Q',
         password: 'No password (public link)',
         included: 'External Yandex Disk file link'
       }
@@ -602,14 +603,21 @@
     // Open Free Download Modal
 let currentDownloadUrl = '';
 
-    function openDownloadModal(fileId) {
+function openDownloadModal(fileId) {
       const file = FILES.find(f => f.id === fileId);
       if (!file) return;
-      currentDownloadUrl = file.archiveName;
+      currentDownloadUrl = file.downloadUrl || (file.archiveName.startsWith('http') ? file.archiveName : '');
       document.getElementById('dl-title').textContent = file.title;
       document.getElementById('dl-archive').textContent = file.archiveName;
       document.getElementById('dl-size').textContent = file.size;
       document.getElementById('dl-password').textContent = file.password;
+
+      const noteEl = document.getElementById('dl-note');
+      const isPublicLink = !file.password || file.password.toLowerCase().includes('no password');
+      noteEl.textContent = isPublicLink
+        ? 'Direct external link—no archive password required. Opens on Yandex Disk in a new tab.'
+        : 'Extract with 7-Zip or WinRAR using the password above. Filenames are anonymized to prevent automated link scanners from flagging the archive.';
+
       openModal('download-modal');
     }
 
